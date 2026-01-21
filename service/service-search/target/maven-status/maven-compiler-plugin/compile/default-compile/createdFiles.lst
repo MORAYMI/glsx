@@ -1,0 +1,10 @@
+com\atguigu\tingshu\search\api\SearchApiController.class
+com\atguigu\tingshu\search\repository\AlbumInfoIndexRepository.class
+com\atguigu\tingshu\ServiceSearchApplication.class
+com\atguigu\tingshu\search\receiver\SearchReceiver.class
+com\atguigu\tingshu\search\repository\SuggestIndexRepository.class
+com\atguigu\tingshu\search\service\impl\SearchServiceImpl.class
+com\atguigu\tingshu\search\service\ItemService.class
+com\atguigu\tingshu\search\api\itemApiController.class
+com\atguigu\tingshu\search\service\SearchService.class
+com\atguigu\tingshu\search\service\impl\ItemServiceImpl.class

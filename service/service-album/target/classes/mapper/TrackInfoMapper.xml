@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+
+<mapper namespace="com.atguigu.tingshu.album.mapper.TrackInfoMapper">
+
+    <!--查询当前创作者发布声音列表-包含统计信息-->
+    <select id="getUserTrackByPage" resultType="com.atguigu.tingshu.vo.album.TrackListVo">
+        SELECT
+        ti.id trackId,
+        ti.track_title,
+        ti.album_id,
+        ti.cover_url,
+        ti.media_duration,
+        ti.status,
+        MAX(IF(stat_type='0701', stat_num, 0)) playStatNum,
+        MAX(IF(stat_type='0702', stat_num, 0)) collectStatNum,
+        MAX(IF(stat_type='0703', stat_num, 0)) praiseStatNum,
+        MAX(IF(stat_type='0704', stat_num, 0)) commentStatNum
+        FROM track_info ti LEFT JOIN track_stat stat ON stat.track_id = ti.id
+        <where>
+            <if test="vo.userId != null">
+                user_id = #{vo.userId}
+            </if>
+            <if test="vo.status != null and vo.status != ''">
+                AND STATUS = #{vo.status}
+            </if>
+            <if test="vo.trackTitle != null and vo.trackTitle != ''">
+                AND track_title LIKE CONCAT('%', #{vo.trackTitle}, '%')
+            </if>
+            AND ti.is_deleted = 0
+            AND stat.is_deleted = 0
+        </where>
+        GROUP BY ti.id
+        ORDER BY ti.id DESC
+    </select>
+
+    <update id="updateTrackNum">
+        UPDATE track_info
+        SET order_num = order_num - 1
+        WHERE
+            album_id = #{albumId}
+          AND order_num > #{orderNum}
+          AND is_deleted = 0
+    </update>
+
+    <!--分页获取专辑下声音列表-->
+    <select id="getAlbumTrackPage" resultType="com.atguigu.tingshu.vo.album.AlbumTrackListVo">
+        select
+            ti.id trackId,
+            ti.track_title,
+            ti.media_duration,
+            ti.order_num,
+            ti.create_time,
+            max(if(stat.stat_type='0701', stat.stat_num, 0)) playStatNum,
+            max(if(stat.stat_type='0702', stat.stat_num, 0)) collectStatNum,
+            max(if(stat.stat_type='0703', stat.stat_num, 0)) praiseStatNum,
+            max(if(stat.stat_type='0704', stat.stat_num, 0)) commentStatNum
+        from track_info ti
+                 left join track_stat stat on stat.track_id = ti.id
+        where ti.album_id = #{albumId} and ti.is_deleted = 0
+        group by ti.id
+        order by ti.order_num
+    </select>
+</mapper>
+

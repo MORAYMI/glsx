@@ -1,0 +1,2 @@
+com\atguigu\tingshu\user\client\UserFeignClient.class
+com\atguigu\tingshu\user\client\impl\UserDegradeFeignClient.class

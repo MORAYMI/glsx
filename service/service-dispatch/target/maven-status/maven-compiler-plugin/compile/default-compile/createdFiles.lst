@@ -1,0 +1,12 @@
+com\atguigu\tingshu\dispatch\mapper\XxlJobLogMapper.class
+com\atguigu\tingshu\dispatch\job\DispatchJobHandler.class
+com\atguigu\tingshu\dispatch\service\impl\XxlJobConfigServiceImpl.class
+com\atguigu\tingshu\dispatch\service\XxlJobConfigService.class
+com\atguigu\tingshu\ServiceDispatchApplication.class
+com\atguigu\tingshu\dispatch\service\impl\XxlJobLogServiceImpl.class
+com\atguigu\tingshu\dispatch\service\XxlJobLogService.class
+com\atguigu\tingshu\dispatch\controller\XxlJobConfigController.class
+com\atguigu\tingshu\dispatch\mapper\XxlJobConfigMapper.class
+com\atguigu\tingshu\dispatch\helper\XxlJobInfo.class
+com\atguigu\tingshu\dispatch\helper\XxlJobHelper.class
+com\atguigu\tingshu\dispatch\job\DispatchHandler.class

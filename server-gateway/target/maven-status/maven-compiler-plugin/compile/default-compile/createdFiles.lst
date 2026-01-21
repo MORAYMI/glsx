@@ -1,0 +1,3 @@
+com\atguigu\tingshu\ServerGatewayApplication.class
+com\atguigu\tingshu\gateway\config\CorsConfig.class
+com\atguigu\tingshu\gateway\filter\AuthGlobalFilter.class

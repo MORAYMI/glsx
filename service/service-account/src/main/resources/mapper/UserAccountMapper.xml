@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+
+<mapper namespace="com.atguigu.tingshu.account.mapper.UserAccountMapper">
+
+	<resultMap id="userAccountMap" type="com.atguigu.tingshu.model.account.UserAccount" autoMapping="true">
+	</resultMap>
+
+	<!-- 用于select查询公用抽取的列 -->
+	<sql id="columns">
+		id,user_id,total_amount,lock_amount,available_amount,total_income_amount,total_pay_amount,create_time,update_time,is_deleted
+	</sql>
+
+	<!--更新账户余额-->
+	<update id="checkAndDeduct">
+		UPDATE user_account
+		SET total_amount = total_amount - #{amount},
+			available_amount = available_amount - #{amount},
+			total_pay_amount = total_pay_amount + #{amount}
+		WHERE
+			user_id = #{userId}
+		  AND available_amount >= #{amount}
+		  AND is_deleted = 0
+	</update>
+
+	<!--账户充值-->
+	<update id="add">
+		UPDATE user_account
+		SET total_amount = total_amount + #{amount},
+			available_amount = available_amount + #{amount},
+			total_income_amount = total_income_amount + #{amount}
+		WHERE
+			user_id = #{userId}
+	</update>
+
+	<!--分页查询当前用户充值/消费记录-->
+	<select id="getUserAccountDetailPage" resultType="com.atguigu.tingshu.model.account.UserAccountDetail">
+		select *
+		from user_account_detail
+		where user_id = #{userId} and trade_type = #{tradeType} and is_deleted = 0
+		order by id desc
+	</select>
+
+
+</mapper>
+

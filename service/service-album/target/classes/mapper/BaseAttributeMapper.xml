@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+
+<mapper namespace="com.atguigu.tingshu.album.mapper.BaseAttributeMapper">
+
+    <resultMap id="baseAttributeMap" type="com.atguigu.tingshu.model.album.BaseAttribute" autoMapping="true">
+        <id property="id" column="id"/>
+        <collection property="attributeValueList" ofType="com.atguigu.tingshu.model.album.BaseAttributeValue" autoMapping="true">
+            <id property="id" column="base_attribute_value_id"/>
+        </collection>
+    </resultMap>
+
+    <select id="getAttributesByCategory1Id" resultMap="baseAttributeMap">
+        SELECT
+            ba.id,
+            ba.category1_id,
+            ba.attribute_name,
+            bav.id base_attribute_value_id,
+            bav.attribute_id,
+            bav.value_name
+        FROM base_attribute ba
+                 LEFT JOIN base_attribute_value bav ON bav.attribute_id = ba.id AND bav.is_deleted = 0
+        WHERE ba.category1_id = #{category1Id} AND ba.is_deleted = 0
+    </select>
+</mapper>
+
